@@ -1,0 +1,25 @@
+Why Some Algorithms Scale Better Than Others
+Algorithms with O(n log⁡n ) time complexity, such as Merge Sort, scale much better than quadratic algorithms like Bubble Sort as 
+datasets grow from small personal playlists to millions of trending items during live sports or season premieres. With Bubble Sort, 
+adjacent swaps and repeated passes grow roughly with n^2, causing severe latency spikes under heavy peak load. Merge Sort divides lists 
+into smaller sublists and merges them in O(n log⁡n ) time across best, average, and worst cases while preserving the relative order 
+of items with equal ratings (stability). Because streaming workloads mix partially popularity-sorted lists, random new-user data, and 
+distributed servers, divide-and-conquer merging handles large and parallel workloads far more predictably than simple element-swapping loops.
+Selected Algorithm & Real-World Use Case
+Selected Algorithm: Merge Sort
+Real-World Use Case: Ranking and merging candidate content lists across distributed servers during a major live sports event or season 
+premiere. Worker nodes can sort smaller content batches independently and merge ordered results cleanly in O(n log⁡n ) time without losing 
+tie-breaking order on identical ratings.
+Reflection
+While completing this assignment, I strengthened my understanding of divide-and-conquer recursion, sorting stability, and how time and 
+space complexity affect real-world performance. Implementing both Bubble Sort and Merge Sort side by side made it clear why small or nearly 
+sorted inputs behave very differently from large or unsorted datasets when testing edge cases such as empty lists, single-element lists, 
+duplicate values, and reverse-ordered data.
+One challenge I ran into was keeping recursive split and merge boundaries accurate without losing stability on duplicate ratings, 
+
+along with verifying edge cases cleanly. I resolved this by tracing small test inputs step by step, adding clear comments explaining each step, 
+and testing my functions across varied datasets in IntelliJ before updating README.md in past tense and pushing to GitHub.
+Comparing the two algorithms, Bubble Sort uses O(1) extra space and is simple to trace on tiny lists, but its O(n^2 ) average and worst-case 
+time makes it impractical at scale. Merge Sort requires O(n) auxiliary space, yet its guaranteed O(n log⁡n ) performance, stability, and 
+suitability for larger or parallelized workloads make it the stronger choice for high-traffic recommendation systems.
+
